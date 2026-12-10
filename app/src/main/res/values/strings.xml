@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Smart Campus</string>
+    <string name="welcome_title">Welcome Back, Student!</string>
+    <string name="welcome_subtitle">Continue your learning journey.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_in_subtitle">Sign in with your campus Google account for real-time lectures, notes, attendance, homework, exams, and analytics.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_learning">Learning</string>
+    <string name="nav_homework">Homework</string>
+    <string name="nav_results">Results</string>
+    <string name="nav_profile">Profile</string>
+    <string name="read_only_teacher_badge">Read-Only • Synced from Teacher Panel</string>
+    <string name="start_exam_cta">START EXAM</string>
+    <string name="submit_answer_cta">Submit Answer</string>
+    <string name="sync_demo_curriculum">Load Demo BHMS Curriculum</string>
+</resources>

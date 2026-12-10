@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Authenticated student profile, academic metadata, and client preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "Student full name" },
+        "studentCode": { "type": "string", "description": "Assigned college student ID code" },
+        "email": { "type": "string", "description": "Registered email address" },
+        "course": { "type": "string", "description": "Enrolled degree/course name" },
+        "semester": { "type": "string", "description": "Current semester label" },
+        "collegeName": { "type": "string", "description": "Institution name" },
+        "phone": { "type": "string", "description": "Optional contact phone number" },
+        "avatarUrl": { "type": "string", "description": "Optional profile photo URL" },
+        "role": { "type": "string", "enum": ["student", "teacher"], "description": "Access role; students cannot escalate" },
+        "notifyLectures": { "type": "boolean", "description": "Receive new lecture alerts" },
+        "notifyHomework": { "type": "boolean", "description": "Receive homework alerts" },
+        "notifyExams": { "type": "boolean", "description": "Receive examination alerts" },
+        "notifyAnnouncements": { "type": "boolean", "description": "Receive campus announcements" },
+        "privacyShowActivity": { "type": "boolean", "description": "Share learning streak with faculty" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "studentCode", "email", "course", "semester", "collegeName", "role", "createdAt", "updatedAt"]
+    },
+    "TeacherRole": {
+      "title": "TeacherRole",
+      "description": "Trusted faculty authorization record",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "department": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "displayName", "createdAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject shared between Teacher Panel and enrolled students",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "studentUids": { "type": "array" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "accentHex": { "type": "string" },
+        "chapterCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentUids", "name", "code", "description", "teacherName", "accentHex", "chapterCount", "createdAt", "updatedAt"]
+    },
+    "VideoLecture": {
+      "title": "VideoLecture",
+      "description": "Subject-wise YouTube video lecture uploaded by teachers",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "studentUids": { "type": "array" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterNumber": { "type": "integer" },
+        "chapterTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "youtubeVideoId": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "teacherName": { "type": "string" },
+        "uploadedDateLabel": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentUids", "subjectId", "subjectName", "chapterNumber", "chapterTitle", "title", "youtubeVideoId", "durationLabel", "durationSeconds", "teacherName", "uploadedDateLabel", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "LectureProgress": {
+      "title": "LectureProgress",
+      "description": "Student video watch position and completion status",
+      "type": "object",
+      "properties": {
+        "lectureId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "positionSeconds": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "playbackSpeed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lectureId", "subjectId", "positionSeconds", "completed", "playbackSpeed", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Chapter-wise Google Drive PDF notes and study resources uploaded by teachers",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "studentUids": { "type": "array" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterNumber": { "type": "integer" },
+        "chapterTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["PDF_NOTES", "IMPORTANT_QUESTIONS", "PYQ", "PRACTICAL_NOTES", "REFERENCE", "ADDITIONAL"] },
+        "driveUrl": { "type": "string" },
+        "fileSizeLabel": { "type": "string" },
+        "allowDownload": { "type": "boolean" },
+        "teacherName": { "type": "string" },
+        "uploadedDateLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentUids", "subjectId", "subjectName", "chapterNumber", "chapterTitle", "title", "category", "driveUrl", "fileSizeLabel", "allowDownload", "teacherName", "uploadedDateLabel", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Read-only daily and subject-wise attendance record marked by teachers",
+      "type": "object",
+      "properties": {
+        "dateIso": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "dayOfMonth": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "HOLIDAY", "NOT_UPDATED"] },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "markedBy": { "type": "string" },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateIso", "monthKey", "dayOfMonth", "status", "markedBy", "createdAt", "updatedAt"]
+    },
+    "HomeworkAssignment": {
+      "title": "HomeworkAssignment",
+      "description": "Homework assignment created by teachers",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "studentUids": { "type": "array" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "title": { "type": "string" },
+        "questions": { "type": "array" },
+        "assignedDateLabel": { "type": "string" },
+        "deadlineLabel": { "type": "string" },
+        "deadlineEpochMs": { "type": "integer" },
+        "teacherName": { "type": "string" },
+        "submissionEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentUids", "subjectId", "subjectName", "title", "questions", "assignedDateLabel", "deadlineLabel", "deadlineEpochMs", "teacherName", "submissionEnabled", "createdAt", "updatedAt"]
+    },
+    "HomeworkSubmission": {
+      "title": "HomeworkSubmission",
+      "description": "Student answer submission for a homework assignment",
+      "type": "object",
+      "properties": {
+        "homeworkId": { "type": "string" },
+        "answerText": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "REVIEWED"] },
+        "teacherFeedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["homeworkId", "answerText", "status", "createdAt", "updatedAt"]
+    },
+    "Examination": {
+      "title": "Examination",
+      "description": "Examination schedule, instructions, and portal link uploaded by teachers",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "studentUids": { "type": "array" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "title": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "startTimeLabel": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "instructions": { "type": "string" },
+        "examUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPCOMING", "ACTIVE", "COMPLETED"] },
+        "teacherName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentUids", "subjectId", "subjectName", "title", "dateLabel", "startTimeLabel", "durationMinutes", "instructions", "examUrl", "status", "teacherName", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Read-only chapter-wise examination result published by teachers",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapterNumber": { "type": "integer" },
+        "chapterTitle": { "type": "string" },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "previousMarksPercent": { "type": "number" },
+        "examDateLabel": { "type": "string" },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "subjectId", "subjectName", "chapterNumber", "chapterTitle", "marksObtained", "maxMarks", "examDateLabel", "createdAt", "updatedAt"]
+    },
+    "ImprovementPlan": {
+      "title": "ImprovementPlan",
+      "description": "Read-only teacher improvement recommendation for a student",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "focusChapters": { "type": "array" },
+        "teacherMessage": { "type": "string" },
+        "suggestedActivities": { "type": "array" },
+        "targetScorePercent": { "type": "integer" },
+        "currentScorePercent": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "teacherName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "subjectName", "focusChapters", "teacherMessage", "suggestedActivities", "targetScorePercent", "currentScorePercent", "priority", "teacherName", "createdAt", "updatedAt"]
+    },
+    "CampusNotification": {
+      "title": "CampusNotification",
+      "description": "Real-time notification item for a student",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["LECTURE", "MATERIAL", "HOMEWORK", "EXAM", "RESULT", "ATTENDANCE", "IMPROVEMENT", "ANNOUNCEMENT"] },
+        "read": { "type": "boolean" },
+        "senderName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "read", "senderName", "dateLabel", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "College announcement published by teachers",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "studentUids": { "type": "array" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["GENERAL", "EXAM", "ACADEMIC", "URGENT"] },
+        "authorName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentUids", "title", "body", "category", "authorName", "dateLabel", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student profile and notification/privacy settings"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherRole" },
+      "description": "Authoritative teacher role registry for RBAC"
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Academic subjects visible to enrolled students"
+    },
+    "/lectures/{lectureId}": {
+      "schema": { "$ref": "#/entities/VideoLecture" },
+      "description": "Chapter-wise YouTube video lectures uploaded by teachers"
+    },
+    "/users/{userId}/lectureProgress/{lectureId}": {
+      "schema": { "$ref": "#/entities/LectureProgress" },
+      "description": "Per-student resume position and lecture completion state"
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Google Drive study materials organized by subject and chapter"
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Read-only attendance records per student"
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkAssignment" },
+      "description": "Homework assignments distributed by teachers"
+    },
+    "/users/{userId}/homeworkSubmissions/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkSubmission" },
+      "description": "Student homework answer submissions"
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Examination" },
+      "description": "Scheduled and active examinations with portal links"
+    },
+    "/users/{userId}/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Read-only chapter-wise exam results per student"
+    },
+    "/users/{userId}/improvementPlans/{planId}": {
+      "schema": { "$ref": "#/entities/ImprovementPlan" },
+      "description": "Read-only personalized teacher improvement plans per student"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/CampusNotification" },
+      "description": "Per-student real-time campus notifications"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "College-wide and batch announcements published by teachers"
+    }
+  }
+}

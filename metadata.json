@@ -1,0 +1,6 @@
+{
+  "name": "Smart Campus",
+  "description": "A futuristic 3D Smart Learning Management System for students with subject-wise YouTube lectures, Google Drive study materials, attendance analytics, homework, exams, chapter-wise results, improvement plans, and real-time Firebase sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

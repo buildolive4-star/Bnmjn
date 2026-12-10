@@ -33,13 +33,11 @@ import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TrackChanges
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -67,7 +65,6 @@ import com.example.ui.SmartCampusUiState
 import com.example.ui.components.AnimatedCircularProgressRing
 import com.example.ui.components.Glass3DCard
 import com.example.ui.components.Icon3DBadge
-import com.example.ui.components.NeonGlowButton
 import com.example.ui.components.NeonStatusPill
 import com.example.ui.components.ShimmerSkeletonCard
 import com.example.ui.theme.JetBrainsMonoFontFamily
@@ -142,7 +139,7 @@ fun HomeDashboardScreen(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${state.profile?.course ?: "BHMS"} • ${state.profile?.semester ?: "Semester 3"}",
+                        text = "${state.profile?.course ?: "NEET UG 2026"} • ${state.profile?.semester ?: "Target Batch"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.neonCyan,
                         maxLines = 1,

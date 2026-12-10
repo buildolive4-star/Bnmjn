@@ -250,8 +250,8 @@ fun LearningHubScreen(
                                 color = Color.White
                             )
                             Text(
-                                text = if (activeSegment == 0) "Tap any subject to watch chapter lectures"
-                                else "Open PDFs, PYQs, and practical notes in-app",
+                                text = if (activeSegment == 0) "Tap Physics, Chemistry, Botany or Zoology to watch"
+                                else "Open NCERT PDFs, NEET PYQs & formula sheets in-app",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

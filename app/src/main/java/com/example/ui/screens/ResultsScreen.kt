@@ -137,7 +137,7 @@ fun ResultsScreen(
                             NeonStatusPill(label = "CHAPTER INTELLIGENCE", color = colors.neonCyan)
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                text = "BHMS Performance Matrix",
+                                text = "NEET Performance Matrix",
                                 style = MaterialTheme.typography.titleLarge,
                                 color = Color.White
                             )

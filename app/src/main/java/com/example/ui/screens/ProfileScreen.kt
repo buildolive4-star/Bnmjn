@@ -83,9 +83,9 @@ fun ProfileScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Full Name") }, singleLine = true)
-                    OutlinedTextField(value = course, onValueChange = { course = it }, label = { Text("Course") }, singleLine = true)
-                    OutlinedTextField(value = semester, onValueChange = { semester = it }, label = { Text("Semester") }, singleLine = true)
-                    OutlinedTextField(value = college, onValueChange = { college = it }, label = { Text("College Name") }, singleLine = true)
+                    OutlinedTextField(value = course, onValueChange = { course = it }, label = { Text("Target Exam") }, singleLine = true)
+                    OutlinedTextField(value = semester, onValueChange = { semester = it }, label = { Text("Batch / Class") }, singleLine = true)
+                    OutlinedTextField(value = college, onValueChange = { college = it }, label = { Text("Academy / Institute") }, singleLine = true)
                     OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Contact Number") }, singleLine = true)
                 }
             },
@@ -204,7 +204,7 @@ fun ProfileScreen(
                         )
                         Spacer(Modifier.height(4.dp))
                         NeonStatusPill(
-                            label = "ID: ${profile?.studentCode ?: "SC-2026-041"}",
+                            label = "ID: ${profile?.studentCode ?: "NEET-2026-041"}",
                             color = colors.neonCyan
                         )
                         Spacer(Modifier.height(4.dp))
@@ -218,9 +218,9 @@ fun ProfileScreen(
 
                 Spacer(Modifier.height(16.dp))
 
-                ProfileDetailRow("Course", profile?.course ?: "BHMS")
-                ProfileDetailRow("Semester", profile?.semester ?: "Semester 3")
-                ProfileDetailRow("College", profile?.collegeName ?: "National Homoeopathic Medical College")
+                ProfileDetailRow("Target Exam", profile?.course ?: "NEET UG 2026 (Medical)")
+                ProfileDetailRow("Batch", profile?.semester ?: "Class 12 • Target Batch")
+                ProfileDetailRow("Institute", profile?.collegeName ?: "Smart Campus NEET Academy")
                 ProfileDetailRow("Contact", profile?.phone?.ifBlank { "Not added" } ?: "Not added")
 
                 Spacer(Modifier.height(14.dp))

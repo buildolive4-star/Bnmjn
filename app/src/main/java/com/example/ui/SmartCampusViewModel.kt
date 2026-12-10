@@ -68,7 +68,7 @@ data class SmartCampusUiState(
     val exams: List<Examination> = emptyList(),
     val upcomingExamsCount: Int = 0,
     val completedExamsCount: Int = 0,
-    val latestExamStatus: String = "Live: Anatomy",
+    val latestExamStatus: String = "Live: Physics & Zoology",
     val results: List<ExamResult> = emptyList(),
     val resultsSummary: ResultsSummary = ResultsSummary(),
     val overallProgressPercent: Float = 0f,

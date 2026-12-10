@@ -168,7 +168,7 @@ fun ImprovementPlanScreen(
                             .height(7.dp)
                             .clip(RoundedCornerShape(50)),
                         color = accent,
-                        trackColor = Color.White.copy(alpha = 0.12f)
+                        trackColor = colors.borderSubtle
                     )
 
                     Spacer(Modifier.height(14.dp))

@@ -216,7 +216,7 @@ fun AttendanceScreen(
                                         AttendanceStatus.ABSENT -> colors.crimson
                                         AttendanceStatus.HOLIDAY -> colors.holidaySlate
                                         AttendanceStatus.NOT_UPDATED -> colors.amber
-                                        null -> Color.White.copy(alpha = 0.08f)
+                                        null -> colors.borderSubtle
                                     }
                                     val isSelected = selectedRecord?.dayOfMonth?.toInt() == dayNum
                                     Box(
@@ -225,12 +225,12 @@ fun AttendanceScreen(
                                             .aspectRatio(1f)
                                             .clip(RoundedCornerShape(10.dp))
                                             .background(
-                                                if (rec != null) dayColor.copy(alpha = 0.24f)
-                                                else Color.White.copy(alpha = 0.04f)
+                                                if (rec != null) dayColor.copy(alpha = 0.14f)
+                                                else colors.glassHighlight
                                             )
                                             .border(
                                                 width = if (isSelected) 1.5.dp else 1.dp,
-                                                color = if (isSelected) Color.White else dayColor.copy(alpha = if (rec != null) 0.7f else 0.12f),
+                                                color = if (isSelected) colors.electricBlue else dayColor.copy(alpha = if (rec != null) 0.45f else 0.4f),
                                                 shape = RoundedCornerShape(10.dp)
                                             )
                                             .clickable(enabled = rec != null) { selectedRecord = rec },
@@ -239,8 +239,8 @@ fun AttendanceScreen(
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                             Text(
                                                 text = "$dayNum",
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = if (rec != null) Color.White else colors.textMuted
+                                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                                color = if (rec != null) MaterialTheme.colorScheme.onSurface else colors.textMuted
                                             )
                                             if (rec != null) {
                                                 Box(
@@ -279,7 +279,7 @@ fun AttendanceScreen(
                                 Text(
                                     text = "Date: ${rec.dateIso}",
                                     style = MaterialTheme.typography.titleSmall,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 NeonStatusPill(
                                     label = rec.statusEnum.label,
@@ -352,7 +352,7 @@ fun AttendanceScreen(
                                         .height(7.dp)
                                         .clip(RoundedCornerShape(50)),
                                     color = barColor,
-                                    trackColor = Color.White.copy(alpha = 0.1f)
+                                    trackColor = colors.borderSubtle
                                 )
                             }
                         }

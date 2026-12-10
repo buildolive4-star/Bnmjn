@@ -353,9 +353,9 @@ fun YouTubeLecturePlayerDialog(
                                     webViewRef?.evaluateJavascript("if(ytPlayer && ytPlayer.seekTo){ytPlayer.seekTo($newSec, true);}", null)
                                 },
                                 colors = SliderDefaults.colors(
-                                    thumbColor = colors.neonCyan,
+                                    thumbColor = colors.electricBlue,
                                     activeTrackColor = colors.electricBlue,
-                                    inactiveTrackColor = Color.White.copy(alpha = 0.16f)
+                                    inactiveTrackColor = colors.borderSubtle
                                 )
                             )
 
@@ -445,11 +445,11 @@ fun YouTubeLecturePlayerDialog(
                                                 webViewRef?.evaluateJavascript("if(ytPlayer && ytPlayer.setPlaybackRate){ytPlayer.setPlaybackRate($spd);}", null)
                                                 onSaveProgress(positionSec, completed, spd)
                                             },
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = if (active) colors.neonViolet.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.06f),
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = if (active) colors.electricBlue else colors.glassHighlight,
                                         border = androidx.compose.foundation.BorderStroke(
                                             1.dp,
-                                            if (active) colors.neonViolet else Color.White.copy(alpha = 0.12f)
+                                            if (active) colors.electricBlue else colors.borderSubtle
                                         )
                                     ) {
                                         Box(
@@ -459,7 +459,7 @@ fun YouTubeLecturePlayerDialog(
                                             Text(
                                                 text = "${spd}x",
                                                 style = MaterialTheme.typography.labelMedium,
-                                                color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                                                color = if (active) Color.White else MaterialTheme.colorScheme.onSurface
                                             )
                                         }
                                     }

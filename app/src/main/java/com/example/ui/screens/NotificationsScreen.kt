@@ -332,13 +332,8 @@ private fun AlertModeChip(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (selected) accent.copy(alpha = 0.24f) else Color.Transparent)
-            .border(
-                width = if (selected) 1.dp else 0.dp,
-                color = if (selected) accent else Color.Transparent,
-                shape = RoundedCornerShape(14.dp)
-            )
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (selected) accent else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center

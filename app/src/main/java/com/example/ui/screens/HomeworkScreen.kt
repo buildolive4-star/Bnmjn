@@ -94,7 +94,7 @@ fun HomeworkScreen(
         item {
             Column {
                 Text(
-                    text = "Homework & Assignments",
+                    text = "Daily Practice Problems (DPPs)",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -253,11 +253,11 @@ private fun HomeworkDetailDialog(
                             Text(
                                 text = item.assignment.title,
                                 style = MaterialTheme.typography.titleLarge,
-                                color = Color.White
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurface)
                         }
                     }
 
@@ -317,7 +317,7 @@ private fun HomeworkDetailDialog(
                                 Text(
                                     text = item.submission?.teacherFeedback ?: "",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }

@@ -120,10 +120,10 @@ private fun SmartCampusAppShell(
     val bottomItems = remember(state.pendingHomeworkCount) {
         listOf(
             BottomNavItem(ROUTE_HOME, "Home", Icons.Filled.Home, Icons.Outlined.Home),
-            BottomNavItem(ROUTE_LEARNING, "Learning", Icons.Filled.PlayCircle, Icons.Outlined.PlayCircle),
+            BottomNavItem(ROUTE_LEARNING, "Study", Icons.Filled.PlayCircle, Icons.Outlined.PlayCircle),
             BottomNavItem(
                 ROUTE_HOMEWORK,
-                "Homework",
+                "DPPs",
                 Icons.AutoMirrored.Filled.Assignment,
                 Icons.AutoMirrored.Outlined.Assignment,
                 badgeCount = state.pendingHomeworkCount
@@ -146,11 +146,11 @@ private fun SmartCampusAppShell(
             snackbarHost = {
                 SnackbarHost(
                     hostState = snackbarHostState,
-                    modifier = Modifier.padding(bottom = 96.dp)
+                    modifier = Modifier.padding(bottom = 84.dp)
                 ) { data ->
                     Snackbar(
                         snackbarData = data,
-                        containerColor = colors.glassHighlight,
+                        containerColor = colors.heroDarkStart,
                         contentColor = Color.White
                     )
                 }

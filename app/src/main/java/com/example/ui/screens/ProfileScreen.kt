@@ -79,7 +79,7 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showEditDialog = false },
             containerColor = colors.navySurface,
-            title = { Text("Edit Profile Details", color = Color.White) },
+            title = { Text("Edit Profile Details", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Full Name") }, singleLine = true)
@@ -112,7 +112,7 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showSecurityDialog = false },
             containerColor = colors.navySurface,
-            title = { Text("Password & Account Security", color = Color.White) },
+            title = { Text("Password & Account Security", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Text(
                     text = "Smart Campus is currently running in standalone high-fidelity prototype mode.\n\nWhen connected to the campus cloud backend, students can update passwords and enable 2-step verification directly from this panel.",
@@ -132,7 +132,7 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { showHelpDialog = false },
             containerColor = colors.navySurface,
-            title = { Text("Smart Campus Help & Support", color = Color.White) },
+            title = { Text("Smart Campus Help & Support", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Text(
                     text = "Attendance, exam results, improvement plans, and study materials are read-only in the Student Panel and designed to sync live from the upcoming Teacher Panel.\n\nYou can freely explore YouTube lectures, Google Drive notes, homework submissions, exam portal previews, and profile settings in this prototype.",
@@ -200,7 +200,7 @@ fun ProfileScreen(
                         Text(
                             text = profile?.displayName?.ifBlank { "Aarav Sharma" } ?: "Aarav Sharma",
                             style = MaterialTheme.typography.titleLarge,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(Modifier.height(4.dp))
                         NeonStatusPill(
@@ -344,7 +344,7 @@ fun ProfileScreen(
                         Text(
                             text = "Student Role-Based Access Active",
                             style = MaterialTheme.typography.titleSmall,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = "Attendance, results, and teacher improvement plans are strictly view-only for students.",
@@ -407,7 +407,7 @@ private fun PreferenceToggleRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.titleSmall, color = Color.White)
+            Text(text = title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
             Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Switch(
@@ -416,8 +416,8 @@ private fun PreferenceToggleRow(
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
                 checkedTrackColor = colors.electricBlue,
-                uncheckedThumbColor = colors.textMuted,
-                uncheckedTrackColor = colors.deepBackground
+                uncheckedThumbColor = Color.White,
+                uncheckedTrackColor = colors.borderSubtle
             )
         )
     }
@@ -433,7 +433,7 @@ private fun SettingsActionRow(
 ) {
     Glass3DCard(
         accentColor = accent,
-        cornerRadius = 16.dp,
+        cornerRadius = 14.dp,
         contentPadding = PaddingValues(12.dp),
         onClick = onClick
     ) {
@@ -441,7 +441,7 @@ private fun SettingsActionRow(
             Icon3DBadge(icon = icon, contentDescription = title, accentColor = accent, size = 38.dp, iconSize = 19.dp)
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = title, style = MaterialTheme.typography.titleSmall, color = Color.White)
+                Text(text = title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                 Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

@@ -104,14 +104,14 @@ fun ExaminationsScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Examinations",
+                        text = "NEET Test Series",
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Text(
                         text = "${state.upcomingExamsCount} active/upcoming • ${state.completedExamsCount} completed",
                         style = MaterialTheme.typography.bodySmall,
-                        color = colors.neonViolet
+                        color = colors.electricBlue
                     )
                 }
             }
@@ -207,7 +207,7 @@ fun ExaminationsScreen(
                             text = if (exam.statusEnum == ExamStatus.ACTIVE) stringResource(id = R.string.start_exam_cta) else "OPEN EXAM PORTAL",
                             icon = Icons.Default.PlayArrow,
                             startColor = if (exam.statusEnum == ExamStatus.ACTIVE) colors.emerald else colors.electricBlue,
-                            endColor = if (exam.statusEnum == ExamStatus.ACTIVE) colors.neonCyan else colors.neonViolet,
+                            endColor = if (exam.statusEnum == ExamStatus.ACTIVE) colors.emerald else colors.electricBlue,
                             onClick = { activeExamPortal = exam },
                             modifier = Modifier
                                 .fillMaxWidth()

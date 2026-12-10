@@ -4,7 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -41,9 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -99,54 +96,53 @@ fun ResultsScreen(
             }
         }
 
-        // Futuristic 3D Holographic Medical Analytics Hero Banner
+        // PW-Style Executive NEET Scoreboard Banner (Zero AI Clipart)
         item {
-            Glass3DCard(
-                accentColor = colors.neonCyan,
-                contentPadding = PaddingValues(0.dp)
+            val projectedScore = ((summary.averagePercent / 100f) * 720f).roundToInt().coerceIn(0, 720)
+            val deltaSign = if (summary.improvementPercent >= 0f) "+" else ""
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(Brush.linearGradient(listOf(colors.heroDarkStart, colors.heroDarkEnd)))
+                    .padding(18.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(150.dp)
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_anatomy_3d_hero_1796886684213),
-                        contentDescription = "3D holographic medical performance visual",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(Color.Transparent, colors.deepBackground.copy(alpha = 0.88f))
-                                )
-                            )
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Bottom
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
-                            NeonStatusPill(label = "CHAPTER INTELLIGENCE", color = colors.neonCyan)
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = "NEET Performance Matrix",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = Color.White
+                        Text(
+                            text = "NEET UG SCOREBOARD",
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                color = Color(0xFFC7D2FE),
+                                fontWeight = FontWeight.Bold
                             )
-                        }
-                        val deltaSign = if (summary.improvementPercent >= 0f) "+" else ""
+                        )
                         NeonStatusPill(
                             label = "$deltaSign${summary.improvementPercent.roundToInt()}% GROWTH",
                             color = colors.emerald
                         )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.Bottom
+                    ) {
+                        Column {
+                            Text(
+                                text = "$projectedScore / 720",
+                                style = MaterialTheme.typography.displayLarge.copy(
+                                    fontFamily = JetBrainsMonoFontFamily,
+                                    color = Color.White
+                                )
+                            )
+                            Text(
+                                text = "Projected NTA NEET Score • ${summary.averagePercent.roundToInt()}% Accuracy",
+                                style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFFD1D5DB))
+                            )
+                        }
                     }
                 }
             }
@@ -318,7 +314,7 @@ fun ResultsScreen(
                             for (i in 0..2) {
                                 val y = h * (i / 2f)
                                 drawLine(
-                                    color = Color.White.copy(alpha = 0.08f),
+                                    color = colors.borderSubtle,
                                     start = Offset(0f, y),
                                     end = Offset(w, y),
                                     strokeWidth = 1.dp.toPx()
@@ -447,9 +443,9 @@ fun ResultsScreen(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(colors.deepBackground.copy(alpha = 0.65f))
-                                        .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp))
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(colors.glassHighlight)
+                                        .border(1.dp, colors.borderSubtle, RoundedCornerShape(12.dp))
                                         .padding(12.dp)
                                 ) {
                                     Row(
@@ -480,7 +476,7 @@ fun ResultsScreen(
                                             .height(6.dp)
                                             .clip(RoundedCornerShape(50)),
                                         color = barColor,
-                                        trackColor = Color.White.copy(alpha = 0.1f)
+                                        trackColor = colors.borderSubtle
                                     )
                                     if (ch.remarks.isNotBlank()) {
                                         Spacer(Modifier.height(6.dp))

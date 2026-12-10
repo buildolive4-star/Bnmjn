@@ -2,32 +2,32 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Deep Cosmic Navy & Obsidian Surfaces
-val DeepSpaceBlack = Color(0xFF040712)
-val MidnightNavy = Color(0xFF080E21)
-val ElevatedNavy = Color(0xFF0F1833)
-val GlassCardBase = Color(0xFF131F40)
-val GlassCardHighlight = Color(0xFF1B2B56)
+// PW-Inspired Clean Editorial Light Surfaces
+val CanvasBackground = Color(0xFFF6F7FB)
+val SurfacePureWhite = Color(0xFFFFFFFF)
+val SurfaceMuted = Color(0xFFF1F3F9)
+val SurfaceBorder = Color(0xFFE5E9F2)
+val SurfaceDivider = Color(0xFFEDF0F7)
 
-// Neon Electric Accents
-val ElectricBlue = Color(0xFF2E7DFF)
-val ElectricBlueBright = Color(0xFF5A9BFF)
-val NeonCyan = Color(0xFF00E5FF)
-val NeonViolet = Color(0xFF9D4EDD)
-val NeonIndigo = Color(0xFF6366F1)
+// Executive Dark Banner Surface (used selectively for PW-style Live Class / Scoreboard Hero)
+val ExecutiveDarkStart = Color(0xFF1A1D2E)
+val ExecutiveDarkEnd = Color(0xFF2B245C)
 
-// Semantic Status Colors
-val EmeraldGlow = Color(0xFF00E676)
-val CrimsonGlow = Color(0xFFFF3B5C)
-val AmberGlow = Color(0xFFFFB800)
-val SlateHoliday = Color(0xFF7B89A8)
+// Signature PW Royal Indigo & Academic Accents
+val PwIndigo = Color(0xFF5A4BDA)
+val PwIndigoLight = Color(0xFF7B6EF6)
+val PwIndigoSoft = Color(0xFFF0EEFF)
+val AcademicBlue = Color(0xFF2563EB)
+val AcademicTeal = Color(0xFF0284C7)
+val AcademicViolet = Color(0xFF7C3AED)
 
-// Text Hierarchy
-val TextPureWhite = Color(0xFFF4F8FF)
-val TextSecondaryIce = Color(0xFFA7B8D9)
-val TextMutedSteel = Color(0xFF6D7FA3)
+// Semantic Status Colors (High Contrast on White)
+val EmeraldSuccess = Color(0xFF16A34A)
+val CrimsonLive = Color(0xFFDC2626)
+val AmberWarning = Color(0xFFD97706)
+val SlateHoliday = Color(0xFF64748B)
 
-// Glass Borders & Dividers
-val GlassBorderSubtle = Color(0x3362B6FF)
-val GlassBorderViolet = Color(0x44A855F7)
-val GlassDivider = Color(0x1FFFFFFF)
+// Razor-Sharp Light-Mode Typography Colors
+val InkCharcoal = Color(0xFF1B2124)
+val InkSlate = Color(0xFF5C6470)
+val InkMuted = Color(0xFF8A94A6)
